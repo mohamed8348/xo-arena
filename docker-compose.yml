@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: xo, POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in .env}", POSTGRES_DB: xo }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U xo"], interval: 3s, retries: 20 }
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: "postgresql://xo:${DB_PASSWORD}@db:5432/xo"
+      JWT_SECRET: "${JWT_SECRET:?set JWT_SECRET in .env}"
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  frontend:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on: [backend]
+volumes: { pgdata: {} }

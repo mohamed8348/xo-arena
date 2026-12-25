@@ -1,0 +1,12 @@
+@import "tailwindcss";
+/* navy, cyan and violet theme; existing class names pick up these values */
+:root { --color-indigo-950:#070b1a; --color-indigo-900:#111a35; --color-indigo-700:#4c2fa8; --color-indigo-400:#7c6ee6; --color-amber-300:#22d3ee; --color-cyan-300:#c4b5fd; --ink:#eef2ff; }
+:root.light { --color-indigo-950:#f8fafc; --color-indigo-900:#e2e8f0; --color-indigo-700:#c4b5fd; --color-amber-300:#0e7490; --color-cyan-300:#6d28d9; --ink:#0f172a; }
+body { background: var(--color-indigo-950); color: var(--ink); font-family: system-ui, sans-serif; }
+td, th { padding: .25rem .5rem; }
+/* neon glass finish */
+body { background: radial-gradient(60rem 40rem at 10% 0%, #6d28d933, transparent), radial-gradient(50rem 35rem at 100% 100%, #06b6d433, transparent), var(--color-indigo-950); min-height: 100vh; }
+aside, .backdrop-blur { box-shadow: 0 0 24px #7c3aed33; }
+button:not(:disabled) { cursor: pointer; transition: filter .15s, box-shadow .15s; }
+button:not(:disabled):hover { filter: brightness(1.15); box-shadow: 0 0 12px #22d3ee66; }
+:focus-visible { outline: 2px solid #22d3ee; }
